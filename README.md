@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cinematic Intelligence (AI Movie Insight Builder)
 
-## Getting Started
+## Setup Instructions
+1. Clone the repository and install dependencies using `npm install`.
+2. Create a `.env.local` file in the root directory and add your API keys:
+   ```env
+   OMDB_API_KEY=your_omdb_api_key
+   GROQ_API_KEY=your_groq_api_key
+Start the development server using npm run dev and navigate to http://localhost:3000.
 
-First, run the development server:
+Tech Stack Rationale
+Next.js (App Router) & React: Chosen for seamless full-stack capabilities, allowing secure API routes to scrape data and communicate with AI providers without exposing sensitive API keys to the client.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Tailwind CSS & Framer Motion: Selected to deliver a highly responsive, premium, and cinematic user interface with performant animations, avoiding the bundle-bloat of heavy 3D libraries while maintaining a modern aesthetic.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Groq SDK (Llama 3.1) & Cheerio: Groq provides ultra-fast LLM inference for generating refined plots and audience sentiment summaries, while Cheerio offers a lightweight, fast solution for scraping IMDb user reviews directly within the Node.js backend.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Assumptions
+Users will input valid IMDb IDs formatted correctly (e.g., starting with "tt" like tt0133093).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The OMDB API remains available and the IMDb user reviews page maintains its current DOM structure for successful scraping.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application will be deployed on a Next.js-optimized hosting platform (like Vercel) that natively supports serverless API routes and environment variables.
